@@ -1,0 +1,60 @@
+<!-- ここからセミナーの一覧出力 -->
+<table aria-label="一覧">
+	<tr>
+		<th>コース番号</th>
+		<th>コース名</th>
+		<th>日程</th>
+		<!-- <th>年度</th> -->
+	</tr>
+	<mt:Contents sort_by="field:開催日時1" sort_order="ascend">
+		<!-- 「公開設定」の値を公開・非公開判定用の変数化 -->
+		<mt:ContentField content_field="公開設定">
+			<mt:ContentFieldValue setvar="isPublish">
+		</mt:ContentField>
+
+		<!-- 公開のコンテンツのみ処理 -->
+		<mt:If name="isPublish" eq="true">
+			<!-- 年度表記の処理 -->
+			<!-- <mt:ContentField content_field="開催日時1">
+				<mt:ContentFieldValue setvar="fy" format="%Y">
+				<mt:ContentFieldValue setvar="month" format="%m">
+				<mt:If name="month" lt="4">
+					<mt:SetVar name="fy" op="-" value="1">
+				</mt:If>
+			</mt:ContentField> -->
+
+			<!-- 開催日程リストのテスト -->
+			<mt:ContentField content_field="開催日時リスト">
+				<mt:ContentFieldValue setvar="fy">
+			</mt:ContentField>
+
+			<!-- 公開時に表示したい内容 -->
+			<tr>
+				<td>
+					<mt:ContentField content_field="コース番号">
+						<mt:ContentFieldValue>
+					</mt:ContentField>
+				</td>
+				<td>
+					<mt:ContentField content_field="コース名">
+						<mt:ContentFieldValue>
+					</mt:ContentField>
+				</td>
+				<!-- <td>
+					<mt:ContentField content_field="開催日時1">
+						<mt:ContentFieldValue format="%m月%d日" regex_replace="/0(\d)(月|日)/g" ,"$1$2">
+					</mt:ContentField>
+				</td> -->
+				<td>
+					<!-- <mt:Var name="fy" regex_replace="/^0/" ,""></mt:Var> -->
+					<mt:ContentField content_field="開催日時リスト" glue="、">
+						<mt:ContentFieldValue>
+					</mt:ContentField>
+				</td>
+			</tr>
+			<mt:Else>
+				<!-- 非公開時に表示したい内容（何も出さないなら省略可）-->
+		</mt:If>
+	</mt:Contents>
+</table>
+<!-- ここまでセミナーの一覧出力 -->

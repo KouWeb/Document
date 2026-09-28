@@ -1,0 +1,131 @@
+<style>
+table, td {
+	border: 1px solid #333
+}
+</style>
+<mt:Ignore>=====年度降順にするための配列生成=====</mt:Ignore>
+<mt:SetVar name="years">
+<mt:SetVar name="last_year" value="">
+
+<mt:Contents content_type="能力開発セミナー（詳細）" sort_by="field:開催日程1" sort_order="descend">
+	<mt:Ignore>=====「公開設定」の値を公開・非公開判定用の変数化=====</mt:Ignore>
+	<mt:ContentField content_field="公開設定">
+		<mt:ContentFieldValue setvar="is_publish">
+	</mt:ContentField>
+
+	<mt:Ignore>=====公開のコンテンツのみ処理=====</mt:Ignore>
+	<mt:If name="is_publish" eq="true">
+		<mt:ContentField content_field="開催日程1">
+			<mt:ContentFieldValue setvar="this_year" format="%Y">
+			<mt:ContentFieldValue setvar="this_month" format="%m">
+			<mt:Ignore>このデータの年度</mt:Ignore>
+			<mt:ContentFieldValue setvar="this_fy" format="%Y">
+			<mt:If name="this_month" lt="4">
+				<mt:SetVar name="this_fy" op="-" value="1">
+			</mt:If>
+		</mt:ContentField>
+
+		<mt:If name="this_fy" ne="$last_year">
+			<mt:SetVar name="years" function="push" value="$this_fy">
+			<mt:SetVar name="last_year" value="$this_fy">
+		</mt:If>
+	</mt:If>
+</mt:Contents>
+
+<mt:Ignore>=====ここから一覧出力：年度ごとにループ=====</mt:Ignore>
+<mt:Loop name="years">
+	<mt:Ignore>前のループの最後のテーブルを閉じる</mt:Ignore>
+	<mt:unless name="__first__">
+		</table>
+	</mt:unless>
+
+	<mt:Ignore>年度見出し</mt:Ignore>
+	<h2><mt:Var name="__value__"></h2>
+
+	<mt:Ignore>年度毎に使用する変数初期化</mt:Ignore>
+	<mt:Var name="prev_year" value="0">
+	<mt:Var name="prev_month" value="0">
+	<mt:Var name="counter" value="0">
+
+	<mt:Ignore>=====ここからコンテンツデータのループ=====</mt:Ignore>
+	<mt:Contents content_type="能力開発セミナー（詳細）" sort_by="field:開催日程1" sort_order="ascend">
+		<mt:Ignore>現在のデータの日付情報変数化</mt:Ignore>
+		<mt:ContentField content_field="開催日程1">
+			<mt:ContentFieldValue setvar="this_year" format="%Y">
+			<mt:ContentFieldValue setvar="this_month" format="%m">
+
+			<mt:Ignore>このデータの年度</mt:Ignore>
+			<mt:ContentFieldValue setvar="this_fy" format="%Y">
+			<mt:If name="this_month" lt="4">
+				<mt:SetVar name="this_fy" op="-" value="1">
+			</mt:If>
+		</mt:ContentField>
+
+		<mt:Ignore>「公開設定」の値を公開・非公開判定用の変数化</mt:Ignore>
+		<mt:ContentField content_field="公開設定">
+			<mt:ContentFieldValue setvar="is_publish">
+		</mt:ContentField>
+
+		<mt:Ignore>公開のコンテンツのみ処理</mt:Ignore>
+		<mt:If name="is_publish" eq="true">
+			<mt:Ignore>公開のコンテンツのみ処理</mt:Ignore>
+			<mt:If name="this_fy" eq="$__value__">
+				<mt:Ignore>月が変わったときの処理</mt:Ignore>
+				<mt:If name="this_month" ne="$prev_month">
+					<mt:If name="counter" ne="0">
+						</table>
+					</mt:If>
+					<mt:If name="this_year" ne="$prev_year">
+						<h3><mt:Var name="this_year">年<mt:Var name="this_month" regex_replace="/^0(\d)/","$1">月</h3>
+					<mt:Else>
+						<h3><mt:Var name="this_month" regex_replace="/^0(\d)/","$1">月</h3>
+					</mt:If>
+					<mt:Ignore>テーブル出力</mt:Ignore>
+					<table aria-label="一覧">
+						<tr>
+							<th>コース番号</th>
+							<th>コース名</th>
+							<th>日程</th>
+						</tr>
+				</mt:If>
+				<mt:Ignore>テーブル内データ出力</mt:Ignore>
+				<mt:Ignore>コース番号：this_id</mt:Ignore>
+				<mt:ContentField content_field="コース番号">
+					<mt:ContentFieldValue setvar="this_id">
+				</mt:ContentField>
+
+				<mt:Ignore>コース名：this_course</mt:Ignore>
+				<mt:ContentField content_field="コース名">
+					<mt:ContentFieldValue setvar="this_course">
+				</mt:ContentField>
+
+				<mt:Ignore>=====出力処理=====</mt:Ignore>
+				<tr>
+					<td><mt:Var name="this_id"></td>
+					<td><mt:Var name="this_course"></td>
+					<td>
+						<mt:ContentField content_field="開催日程1">
+							<mt:if name="__value__"><time><mt:ContentFieldValue format="%m月%d日" regex_replace="/0(\d)(月|日)/g","$1$2"></time></mt:if>
+						</mt:ContentField>
+						<mt:ContentField content_field="開催日程2">
+							<mt:if name="__value__">・<time><mt:ContentFieldValue format="%m月%d日" regex_replace="/0(\d)(月|日)/g","$1$2"></time></mt:if>
+						</mt:ContentField>
+						<mt:ContentField content_field="開催日程3">
+							<mt:if name="__value__">・<time><mt:ContentFieldValue format="%m月%d日" regex_replace="/0(\d)(月|日)/g","$1$2"></time></mt:if>
+						</mt:ContentField>
+						<mt:ContentField content_field="開催日程4">
+							<mt:if name="__value__">・<time><mt:ContentFieldValue format="%m月%d日" regex_replace="/0(\d)(月|日)/g","$1$2"></time></mt:if>
+						</mt:ContentField>
+					</td>
+				</tr>
+				<mt:SetVar name="counter" op="+" value="1">
+			</mt:If>
+		</mt:If>
+		<mt:Ignore>年・月変わりの判定用変数の更新</mt:Ignore>
+		<mt:Var name="prev_year" value="$this_year">
+		<mt:Var name="prev_month" value="$this_month">
+	</mt:Contents>
+	<mt:If name="__last__">
+		</table>
+	</mt:If>
+</mt:Loop>

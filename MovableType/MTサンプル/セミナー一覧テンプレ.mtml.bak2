@@ -1,0 +1,104 @@
+<!-- ページ上部を出力 -->
+<mt:Contents content_type="能力開発セミナー">
+	<mt:ContentField content_field="サムネイル画像1">
+	<img src="<mt:AssetURL>" alt="<mt:AssetLabel>">
+	</mt:ContentField>
+</mt:Contents>
+<!-- ここからセミナーの一覧出力 -->
+	<mt:Contents content_type="能力開発セミナー（詳細）" sort_by="field:開催日程1" sort_order="ascend">
+		<!-- 「公開設定」の値を公開・非公開判定用の変数化 -->
+		<mt:ContentField content_field="公開設定">
+			<mt:ContentFieldValue setvar="is_publish">
+		</mt:ContentField>
+
+		<!-- ループの初回のみ処理 -->
+		<mt:If name="__first__">
+			<!-- 現在の月を初期化 -->
+			<mt:SetVar name="prev_month" value="0">
+
+			<!-- テーブル開始 -->
+			<mt:ContentField content_field="開催日程1">
+				<mt:ContentFieldValue setvar="month" format="%m">
+			</mt:ContentField>
+			<h2><mt:Var name="month"></h2>
+			<table aria-label="一覧">
+				<tr>
+					<th>コース番号</th>
+					<th>コース名</th>
+					<th>日程</th>
+					<th>年度</th>
+					<th>現在</th>
+				</tr>
+		</mt:If>
+
+		<!-- 現在のデータの月を取得 -->
+		<mt:ContentField content_field="開催日程1">
+			<mt:ContentFieldValue setvar="month" format="%m">
+			<mt:SetVar name="this_month" value="$month">
+		</mt:ContentField>
+		<h2><mt:Var name="this_month"></h2>
+		<mt:If name="this_month" ne="prev_month">
+			</table>
+
+			<table aria-label="一覧">
+				<tr>
+					<th>コース番号</th>
+					<th>コース名</th>
+					<th>日程</th>
+					<th>年度</th>
+					<th>現在</th>
+				</tr>
+
+			<mt:SetVar name="prev_month" value="$this_month">
+		</mt:If>
+
+		<!-- 公開のコンテンツのみ処理 -->
+		<mt:If name="is_publish" eq="true">
+			<mt:ContentField content_field="開催日程1">
+				<!-- 年度表記の処理 -->
+				<mt:ContentFieldValue setvar="fy" format="%Y">
+				<mt:ContentFieldValue setvar="month" format="%m">
+				<!-- 現在のデータの年 -->
+				<mt:SetVar name="current_year" value="$fy">
+				<mt:If name="month" lt="4">
+					<mt:SetVar name="fy" op="-" value="1">
+				</mt:If>
+			</mt:ContentField>
+			<tr>
+				<td>
+					<mt:ContentField content_field="コース番号">
+						<mt:ContentFieldValue>
+					</mt:ContentField>
+				</td>
+				<td>
+					<mt:ContentField content_field="コース名">
+						<mt:ContentFieldValue>
+					</mt:ContentField>
+				</td>
+				<td>
+					<mt:ContentField content_field="開催日程1">
+						<mt:if name="__value__"><time><mt:ContentFieldValue format="%m月%d日" regex_replace="/0(\d)(月|日)/g","$1$2"></time></mt:if>
+					</mt:ContentField>
+					<mt:ContentField content_field="開催日程2">
+						<mt:if name="__value__">・<time><mt:ContentFieldValue format="%m月%d日" regex_replace="/0(\d)(月|日)/g","$1$2"></time></mt:if>
+					</mt:ContentField>
+					<mt:ContentField content_field="開催日程3">
+						<mt:if name="__value__">・<time><mt:ContentFieldValue format="%m月%d日" regex_replace="/0(\d)(月|日)/g","$1$2"></time></mt:if>
+					</mt:ContentField>
+					<mt:ContentField content_field="開催日程4">
+						<mt:if name="__value__">・<time><mt:ContentFieldValue format="%m月%d日" regex_replace="/0(\d)(月|日)/g","$1$2"></time></mt:if>
+					</mt:ContentField>
+				</td>
+				<td>
+					<mt:Var name="fy">
+				</td>
+				<td>
+					<mt:Var name="current_year">
+				</td>
+			</tr>
+			<mt:Else>
+				<!-- 非公開時に表示したい内容（何も出さないなら省略可）-->
+		</mt:If>
+	</mt:Contents>
+</table>
+<!-- ここまでセミナーの一覧出力 -->
